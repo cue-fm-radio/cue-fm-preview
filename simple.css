@@ -5,3 +5,38 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .program-art{flex-direction:column;gap:5px}.program-art img{width:180px;height:180px}.program-art .hand{position:static;line-height:1.5}
 .photo img{aspect-ratio:1.65;object-fit:contain;background:var(--surface)}
+/* Clear typography and responsive interaction feedback. */
+h1,h2,h3,.portal-intro h1,.page-intro h1{letter-spacing:.06em;line-height:1.5}
+.brand,.brand .club-name strong,.portal-wordmark,.footer-logo{letter-spacing:.035em}
+.button,.nav-join,.portal-door{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease}
+.button:focus-visible,.nav-join:focus-visible{transform:translateY(-3px);box-shadow:0 7px 18px #2355aa24}
+.button:active,.nav-join:active{transform:translateY(1px) scale(.97);box-shadow:none}
+.portal-door:focus-visible{transform:translateY(-6px);box-shadow:0 16px 32px #1c345518}
+.portal-door:active{transform:translateY(-1px) scale(.99)}
+.door-art img{transition:transform .45s cubic-bezier(.2,.65,.3,1)}
+nav a:not(.nav-join),.footer-nav a,.text-link{position:relative;transition:color .2s ease}
+nav a:not(.nav-join)::after,.footer-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+nav a:focus-visible::after,.footer-nav a:focus-visible::after{transform:scaleX(1)}
+.social-links a{transition:padding .22s ease,background-color .22s ease,color .22s ease}
+.social-links a:focus-visible{padding-inline:12px;background:var(--surface)}
+.gallery-grid a{display:block;overflow:hidden;border-radius:4px}.gallery-grid img{transition:transform .35s ease}
+summary{transition:color .2s ease}summary:hover{color:var(--blue)}
+@media(hover:hover) and (pointer:fine){
+ .button:hover,.nav-join:hover{transform:translateY(-3px);box-shadow:0 7px 18px #2355aa24}
+ .button.blue:hover,.button.yellow:hover{background:#193f83}
+ .nav-join:hover{background:var(--surface);border-color:var(--blue)}
+ .portal-door:hover{transform:translateY(-6px);box-shadow:0 16px 32px #1c345518}
+ .portal-door:hover .door-art img{transform:scale(1.035)}
+ nav a:hover::after,.footer-nav a:hover::after{transform:scaleX(1)}
+ .social-links a:hover{padding-inline:12px;background:var(--surface)}
+ .gallery-grid a:hover img{transform:scale(1.035)}
+ .button:active,.nav-join:active{transform:translateY(1px) scale(.97)}
+ .portal-door:active{transform:translateY(-1px) scale(.99)}
+}
+@keyframes enter-soft{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .portal-intro,.hero-copy,.page-intro{animation:enter-soft .55s ease both}
+ .portal-doors,.hero-art{animation:enter-soft .65s .08s ease both}
+ details[open]>p{animation:enter-soft .25s ease both}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.button,.nav-join,.portal-door,.door-art img,.gallery-grid img{transform:none!important}}
